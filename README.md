@@ -289,19 +289,35 @@ if (intent.resolveActivity(packageManager) != null) {
 | Action | `android.intent.action.SENDTO` | ✅ 正确 |
 | Data URI | `mailto:student@example.com?subject=...&body=...` | ✅ 携带查询参数 |
 
-Intent 工具箱主页、邮件应用选择器、验证器收到的预填内容：
+#### 5.2.1 七个功能逐一验证
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="docs/screenshots/05_intent_toolbox.png" width="200" alt="Intent工具箱"><br><b>工具箱主页</b></td>
-    <td align="center"><img src="docs/screenshots/06_mail_chooser.png" width="200" alt="邮件应用选择器"><br><b>邮件应用选择器</b></td>
-    <td align="center"><img src="docs/screenshots/07_mail_preview.png" width="200" alt="验证器预填结果"><br><b>验证器收到的预填内容</b></td>
-  </tr>
-</table>
+工具箱主页：
+
+<p align="center">
+  <img src="docs/screenshots/05_intent_toolbox.png" width="260" alt="Intent工具箱主页">
+</p>
+
+每个功能点击后的实际效果截图如下（截图均为模拟器实拍）：
+
+| 功能 | 实测效果 | 截图 |
+| --- | --- | --- |
+| 打开网页 | Chrome 启动，地址栏显示 `developer.android.com/guide/components/intents-filters` | <img src="docs/screenshots/06_web.png" width="150"> |
+| 打开拨号界面 | 拨号盘显示预填号码 `10086`，未自动拨打 | <img src="docs/screenshots/07_dial.png" width="150"> |
+| 编辑短信 | 短信应用收件人为 `10086`，正文预填「你好，这是通过隐式 Intent 预填的短信内容。」 | <img src="docs/screenshots/08_sms.png" width="150"> |
+| 打开地图 | Google Maps 启动，搜索框显示关键词「天安门」 | <img src="docs/screenshots/09_map.png" width="150"> |
+| 编辑邮件 | 弹出邮件应用选择器；选验证器可见收件人/主题/正文完整预填 | <img src="docs/screenshots/10_mail_chooser.png" width="150"> |
+| 分享文本 | 系统分享面板显示标题「Sharing text」及待分享文本 | <img src="docs/screenshots/12_share.png" width="150"> |
+| 打开系统设置 | 进入 Android Settings 主页 | <img src="docs/screenshots/13_settings.png" width="150"> |
+
+邮件功能的验证过程与结果（接上表第 5 项）：点击「编辑邮件」弹出选择器，其中「Intent 验证器」是工程附带的临时验证 Activity。选中后原样显示收到的预填内容：
+
+<p align="center">
+  <img src="docs/screenshots/11_mail_preview.png" width="260" alt="邮件预填验证结果">
+</p>
 
 > 这证明邮件 Intent 的构造与预填机制正确。受测试环境限制，模拟器 `accounts.google.com` 网络 100% 丢包、无法登录 Google 账号，因此 Gmail 撰写界面的实际预填效果改由上述验证 Activity 确认；在已登录邮箱的真机上可直接看到同样效果。
 
-其余功能经 adb 与界面观察验证：网页、拨号、短信、地图、分享、系统设置均能正确匹配并启动对应应用；`resolveActivity()` 与 `try/catch` 两层防护工作正常，未出现崩溃。
+七个功能均正确匹配并启动对应应用，`resolveActivity()` 与 `try/catch` 两层防护工作正常，未出现崩溃。其中网页与地图的页面内容因模拟器网络无法访问 Google 服务而未加载，但地址栏网址、地图搜索关键词均正确传入，足以证明 Intent 构造正确。
 
 > **提交前清理**：`MailPreviewActivity` 仅为验证辅助，正式提交前可删除 3 处——`MailPreviewActivity.kt`、`activity_mail_preview.xml`、`AndroidManifest.xml` 中带「临时验证 Activity」注释的 `<activity>` 节点。删除后不影响两个实验的正常功能。
 
