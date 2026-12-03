@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Android 11 (API 30) 引入了「软件包可见性」限制。
+        当应用用 resolveActivity() 判断某个隐式 Intent 是否有应用可接收时，
+        必须在 <queries> 中声明目标 Intent 的 Action/MIME，否则查询结果
+        可能恒为 null（误判为「没有应用」）。实验中七个功能均需声明。
+    -->
+    <queries>
+        <!-- 打开网页 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- 拨号 -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <!-- 短信 -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <!-- 邮件 -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <!-- 地图 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- 分享文本 -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <!-- 系统设置 -->
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AndroidIntentLab">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PhotoPickerActivity"
+            android:exported="false"
+            android:label="@string/title_photo_picker" />
+
+        <activity
+            android:name=".IntentToolboxActivity"
+            android:exported="false"
+            android:label="@string/title_intent_toolbox" />
+
+        <!-- 临时验证 Activity：接收 mailto: 以显示 Intent 预填内容（验证完可删除） -->
+        <activity
+            android:name=".MailPreviewActivity"
+            android:exported="true"
+            android:label="Intent 验证器">
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="mailto" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

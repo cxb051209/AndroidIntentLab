@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Intent 实验</string>
+
+    <!-- 主页 -->
+    <string name="title_main">Android Intent 实验</string>
+    <string name="subtitle_main">实验4 · Intent 组件交互</string>
+    <string name="entry_lab1_title">实验一 · Photo Picker 图片选择与预览</string>
+    <string name="entry_lab1_desc">Activity Result API / 隐式 Intent / URI 媒体访问</string>
+    <string name="entry_lab2_title">实验二 · 隐式 Intent 工具箱</string>
+    <string name="entry_lab2_desc">网页 / 拨号 / 短信 / 地图 / 邮件 / 分享 / 设置</string>
+
+    <!-- 实验一 -->
+    <string name="title_photo_picker">实验一 · 图片选择与预览</string>
+    <string name="photo_picker_hint">点击下方按钮从系统照片选择器中选取一张图片</string>
+    <string name="photo_placeholder">暂无图片</string>
+    <string name="photo_selected">已选图片</string>
+    <string name="btn_pick_image">选择图片</string>
+    <string name="btn_repick_image">重新选择</string>
+    <string name="photo_uri_label">图片 URI：</string>
+    <string name="photo_no_uri">尚未选择图片</string>
+    <string name="toast_no_image">已取消选择</string>
+    <string name="toast_load_failed">图片加载失败：%1$s</string>
+
+    <!-- 实验二 -->
+    <string name="title_intent_toolbox">实验二 · Intent 工具箱</string>
+    <string name="toolbox_hint">点击按钮，通过隐式 Intent 调用系统或其他应用</string>
+    <string name="btn_open_web">打开网页</string>
+    <string name="btn_open_dial">打开拨号界面</string>
+    <string name="btn_edit_sms">编辑短信</string>
+    <string name="btn_open_map">打开地图</string>
+    <string name="btn_edit_email">编辑邮件</string>
+    <string name="btn_share_text">分享文本</string>
+    <string name="btn_open_settings">打开系统设置</string>
+    <string name="toast_no_app">设备上没有可处理该请求的应用</string>
+</resources>
