@@ -297,25 +297,55 @@ if (intent.resolveActivity(packageManager) != null) {
   <img src="docs/screenshots/05_intent_toolbox.png" width="260" alt="Intent工具箱主页">
 </p>
 
-每个功能点击后的实际效果截图如下（截图均为模拟器实拍）：
+**（1）打开网页** —— Chrome 启动，地址栏显示 `developer.android.com/guide/components/intents-filters`：
 
-| 功能 | 实测效果 | 截图 |
-| --- | --- | --- |
-| 打开网页 | Chrome 启动，地址栏显示 `developer.android.com/guide/components/intents-filters` | <img src="docs/screenshots/06_web.png" width="150"> |
-| 打开拨号界面 | 拨号盘显示预填号码 `10086`，未自动拨打 | <img src="docs/screenshots/07_dial.png" width="150"> |
-| 编辑短信 | 短信应用收件人为 `10086`，正文预填「你好，这是通过隐式 Intent 预填的短信内容。」 | <img src="docs/screenshots/08_sms.png" width="150"> |
-| 打开地图 | Google Maps 启动，搜索框显示关键词「天安门」 | <img src="docs/screenshots/09_map.png" width="150"> |
-| 编辑邮件 | 弹出邮件应用选择器；选验证器可见收件人/主题/正文完整预填 | <img src="docs/screenshots/10_mail_chooser.png" width="150"> |
-| 分享文本 | 系统分享面板显示标题「Sharing text」及待分享文本 | <img src="docs/screenshots/12_share.png" width="150"> |
-| 打开系统设置 | 进入 Android Settings 主页 | <img src="docs/screenshots/13_settings.png" width="150"> |
+<p align="center">
+  <img src="docs/screenshots/06_web.png" width="260" alt="打开网页效果">
+</p>
 
-邮件功能的验证过程与结果（接上表第 5 项）：点击「编辑邮件」弹出选择器，其中「Intent 验证器」是工程附带的临时验证 Activity。选中后原样显示收到的预填内容：
+**（2）打开拨号界面** —— 拨号盘显示预填号码 `10086`，未自动拨打：
+
+<p align="center">
+  <img src="docs/screenshots/07_dial.png" width="260" alt="打开拨号界面效果">
+</p>
+
+**（3）编辑短信** —— 短信应用收件人为 `10086`，正文预填「你好，这是通过隐式 Intent 预填的短信内容。」
+
+<p align="center">
+  <img src="docs/screenshots/08_sms.png" width="260" alt="编辑短信效果">
+</p>
+
+**（4）打开地图** —— Google Maps 启动，搜索框显示关键词「天安门」：
+
+<p align="center">
+  <img src="docs/screenshots/09_map.png" width="260" alt="打开地图效果">
+</p>
+
+**（5）编辑邮件** —— 点击「编辑邮件」弹出邮件应用选择器，其中「Intent 验证器」是工程附带的临时验证 Activity：
+
+<p align="center">
+  <img src="docs/screenshots/10_mail_chooser.png" width="260" alt="邮件应用选择器">
+</p>
+
+选中「Intent 验证器」后，原样显示收到的收件人、主题、正文、Data URI 与 Action：
 
 <p align="center">
   <img src="docs/screenshots/11_mail_preview.png" width="260" alt="邮件预填验证结果">
 </p>
 
 > 这证明邮件 Intent 的构造与预填机制正确。受测试环境限制，模拟器 `accounts.google.com` 网络 100% 丢包、无法登录 Google 账号，因此 Gmail 撰写界面的实际预填效果改由上述验证 Activity 确认；在已登录邮箱的真机上可直接看到同样效果。
+
+**（6）分享文本** —— 系统分享面板显示标题「Sharing text」及待分享文本：
+
+<p align="center">
+  <img src="docs/screenshots/12_share.png" width="260" alt="分享文本效果">
+</p>
+
+**（7）打开系统设置** —— 进入 Android Settings 主页：
+
+<p align="center">
+  <img src="docs/screenshots/13_settings.png" width="260" alt="打开系统设置效果">
+</p>
 
 七个功能均正确匹配并启动对应应用，`resolveActivity()` 与 `try/catch` 两层防护工作正常，未出现崩溃。其中网页与地图的页面内容因模拟器网络无法访问 Google 服务而未加载，但地址栏网址、地图搜索关键词均正确传入，足以证明 Intent 构造正确。
 
